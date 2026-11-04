@@ -279,12 +279,18 @@
 
         if (!introDone) {
             const it = t - t0;
-            window.__introDither = smooth((it - DITHER_FROM) / (INTRO_END - DITHER_FROM));
-            if (it >= TEXT_AT) document.documentElement.classList.remove('intro');
-            if (it >= INTRO_END) {
+            if (heroEl.getBoundingClientRect().bottom < height * 0.4) {
                 introDone = true;
                 window.__introDither = 1;
                 document.documentElement.classList.remove('intro');
+            } else {
+                window.__introDither = smooth((it - DITHER_FROM) / (INTRO_END - DITHER_FROM));
+                if (it >= TEXT_AT) document.documentElement.classList.remove('intro');
+                if (it >= INTRO_END) {
+                    introDone = true;
+                    window.__introDither = 1;
+                    document.documentElement.classList.remove('intro');
+                }
             }
         }
 

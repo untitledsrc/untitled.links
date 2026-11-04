@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>Программы двойным кликом — untitled.links</title>
+    <meta name="description" content="Генератор install-apps.cmd: отметьте программы, скачайте файл и запустите его двойным кликом после установки Windows.">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#beb2a0" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="css/style.css?v=20261142">
+    <link rel="stylesheet" href="css/mobile.css?v=20261142">
+</head>
+<body>
+    <script>
+        if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-theme');
+    </script>
+
+    <main class="content-section sub-page">
+        <div class="sub-bar">
+            <a href="index.html#step-extras" class="card-go sub-back">Windows</a>
+        </div>
+
+        <h2>Программы двойным кликом</h2>
+
+        <div class="winget-ready">
+            <h3 class="winget-head">Готовый файл</h3>
+            <p class="winget-lead">Скачайте install-apps.cmd и положите в папку extras. После установки Windows запустите его двойным кликом: откроется список программ. Стрелки перемещают, Пробел отмечает, Enter запускает установку. По умолчанию ничего не выбрано.</p>
+            <div class="winget-tools">
+                <a href="assets/files/install-apps.cmd" download="install-apps.cmd" class="card-go">скачать install-apps.cmd</a>
+            </div>
+        </div>
+
+        <div class="winget-gen" id="winget-gen">
+            <h3 class="winget-head">Свой набор</h3>
+            <p class="winget-lead">Отметьте программы заранее и скачайте файл. В нём нет выбора и анимации: перед установкой останется только подтвердить запуск клавишей Enter.</p>
+
+            <div class="winget-tools">
+                <button type="button" class="card-go" id="winget-all">выбрать все</button>
+                <button type="button" class="card-go" id="winget-none">сбросить</button>
+            </div>
+
+            <div class="winget-list" id="winget-list"></div>
+
+            <ul class="winget-notes">
+                <li>ПО для кода и драйверы видеокарт (NVIDIA, AMD, Intel) файл не ставит сам: он откроет официальные страницы загрузки. Office ставится через Office Deployment Tool: установятся только отмеченные приложения, вход в аккаунт или активация за вами. Только для диагностики можно переключить «сайт» на «скачать»: тогда актуальная версия поставится через winget.</li>
+                <li>Файл запросит права администратора: подтвердите окно Windows.</li>
+                <li>Spotify ставится из Microsoft Store: установщик с сайта не запускается от имени администратора.</li>
+                <li>Amnezia VPN иногда не ставится: хеш установщика в winget может отставать от релиза. Тогда скачайте её с официального сайта.</li>
+            </ul>
+
+            <div class="code-collapse" id="winget-fold">
+                <div class="code-collapse-inner">
+                    <div class="code-block">
+                        <div class="code-bar">
+                            <span class="code-title">install-apps.cmd</span>
+                            <button type="button" class="download-btn code-copy" id="winget-save">Скачать</button>
+                        </div>
+                        <pre class="code-pre" id="winget-script"></pre>
+                    </div>
+                </div>
+                <button type="button" class="card-go code-expand" data-open-label="свернуть файл" aria-expanded="false" aria-controls="winget-fold">показать весь файл</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-row">
+            <a href="index.html#step-extras" class="footer-top">← назад</a>
+        </div>
+    </footer>
+
+    <script src="js/fold.js?v=20261142"></script>
+    <script src="js/winget.js?v=20261144"></script>
+</body>
+</html>

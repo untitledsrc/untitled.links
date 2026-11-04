@@ -75,8 +75,6 @@
     .step-title { font-size: 19px; line-height: 36px; }
     .step-text { font-size: 14px; margin-bottom: 18px; }
     .step-art { display: none; }
-
-    .btn-row { flex-direction: column; gap: 10px; }
     .download-btn { padding: 11px 16px; min-height: 40px; font-size: 14px; }
 
 }
@@ -110,5 +108,4 @@
     .content-section { padding: 40px 15px; }
     .software-grid { grid-template-columns: repeat(2, 1fr); }
     .step-art { display: none; }
-    .btn-row { flex-direction: row; }
 }

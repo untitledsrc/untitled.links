@@ -7,7 +7,7 @@
     <title>untitled.links</title>
     <meta name="description" content="Агрегатор проверенных программ и инструментов после переустановки Windows: загрузочная флешка, софт, обход блокировок и веб-инструменты.">
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#fdfdf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#beb2a0" media="(prefers-color-scheme: light)">
     <link rel="canonical" href="https://maxnstr.github.io/Clarity/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="untitled.links">
@@ -15,12 +15,17 @@
     <meta property="og:description" content="Загрузочная флешка с Windows, базовый софт, обход блокировок и веб-инструменты в одном месте.">
     <meta property="og:url" content="https://maxnstr.github.io/Clarity/">
     <meta property="og:locale" content="ru_RU">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://maxnstr.github.io/Clarity/assets/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="untitled.links — загрузочная флешка, софт, обход блокировок и веб-инструменты">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://maxnstr.github.io/Clarity/assets/images/og.png">
     <meta name="twitter:title" content="untitled.links">
     <meta name="twitter:description" content="Загрузочная флешка с Windows, базовый софт, обход блокировок и веб-инструменты в одном месте.">
-    <link rel="icon" type="image/png" sizes="32x32" href="res/favicon-32.png">
-    <link rel="icon" type="image/svg+xml" sizes="any" href="res/favicon.svg">
-    <link rel="apple-touch-icon" href="res/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <script>
         (function () {
             var d = document.documentElement;
@@ -32,8 +37,8 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="css/style.css?v=20261142">
+    <link rel="stylesheet" href="css/mobile.css?v=20261142">
 </head>
 <body>
     <script>
@@ -75,7 +80,6 @@
 
     <section id="windows" class="content-section">
         <h2>Windows</h2>
-        <p class="section-description">Пошаговая подготовка установочной флешки: образ, файл ответа и запись на флешку.</p>
 
         <div class="steps">
             <div class="step" id="step-image">
@@ -84,31 +88,38 @@
                     <h3 class="step-title">Образ</h3>
                     <p class="step-text">Скачайте ISO-образ Windows: с официального сайта Microsoft или соберите актуальный образ через UUP dump.</p>
                     <div class="software-grid">
-                        <div class="software-card">
+                        <div class="software-card card-link">
                             <div class="card-header"><h3>Microsoft</h3></div>
-                            <p>Официальная страница загрузки образов Windows от Microsoft.</p>
-                            <a href="https://www.microsoft.com/ru-ru/software-download" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
+                            <a href="https://www.microsoft.com/ru-ru/software-download" target="_blank" rel="noopener noreferrer" class="card-go">перейти на сайт</a>
                         </div>
 
-                        <div class="software-card">
+                        <div class="software-card card-link">
                             <div class="card-header">
                                 <h3>UUP dump</h3>
                                 <span class="tag-badge open-source">open source</span>
                             </div>
-                            <p>Сборка актуального образа Windows напрямую с серверов Microsoft. Гибкая настройка версии, языка и архитектуры.</p>
-                            <a href="https://uupdump.net/" target="_blank" rel="noopener noreferrer" class="download-btn">Открыть</a>
+                            <a href="https://uupdump.net/" target="_blank" rel="noopener noreferrer" class="card-go">перейти на сайт</a>
                         </div>
+                    </div>
+
+                    <div class="note-block">
+                        <span class="note-label">Драйверы</span>
+                        <p>Для установки на ноутбук может понадобиться драйвер Wi-Fi адаптера. Его и другие драйверы можно заранее скачать в <a href="https://catalog.update.microsoft.com/home.aspx" target="_blank" rel="noopener noreferrer">каталоге Microsoft Update</a>.</p>
                     </div>
                 </div>
             </div>
 
-            <div class="step" id="step-answer">
+            <div class="step" id="step-extras">
                 <div class="step-marker"><span class="step-number">2</span></div>
                 <div class="step-content">
-                    <h3 class="step-title">Файл ответа</h3>
-                    <p class="step-text">Сгенерируйте свой autounattend.xml или скачайте готовый: он автоматизирует часть шагов установки. Чтобы после установки нужные файлы оказались на рабочем столе, создайте на флешке папку extras и добавьте в файл ответа скрипт ниже: он скопирует её содержимое на общий рабочий стол.</p>
-                    <div class="software-grid">
-                        <div class="card-win98-outer" id="win98-outer">
+                    <h3 class="step-title">Расширенная настройка</h3>
+                    <p class="step-text">Необязательный шаг для тех, кто хочет большего: автоматизировать установку и сразу взять с собой нужное ПО.</p>
+
+                    <div class="substep">
+                        <h4 class="substep-title"><span class="substep-num">2.1</span> Файл ответа</h4>
+                        <p class="step-text">Файл ответа заранее задаёт параметры установки. Сгенерируйте свой или скачайте готовый и положите в корень флешки.</p>
+                        <div class="software-grid">
+                            <div class="card-win98-outer" id="win98-outer">
                             <div class="win98-window">
                                 <div class="win98-titlebar">
                                     <div class="win98-titlebar-title">
@@ -123,19 +134,27 @@
                                     <div class="win98-title-text">Файл ответа для образа windows</div>
                                     <div class="win98-actions">
                                         <a href="https://schneegans.de/windows/unattend-generator/" target="_blank" rel="noopener noreferrer" class="btn-win98">Генерировать</a>
-                                        <a href="res/autounattend.xml" download="autounattend.xml" class="btn-win98">Скачать</a>
+                                        <a href="assets/files/autounattend.xml" download="autounattend.xml" class="btn-win98">Скачать</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        </div>
                     </div>
 
-                    <div class="code-block">
-                        <div class="code-bar">
-                            <span class="code-title">PowerShell</span>
-                            <button type="button" class="download-btn code-copy" data-copy-target="extras-script">Копировать</button>
-                        </div>
-                        <pre class="code-pre" id="extras-script">$dest = 'C:\Users\Public\Desktop'
+                    <div class="substep">
+                        <h4 class="substep-title"><span class="substep-num">2.2</span> Папка extras</h4>
+                        <p class="step-text">Создайте в корне флешки папку extras и положите в неё всё, что должно оказаться на компьютере: драйверы, установщики, нужные файлы. В файл ответа, скачанный с сайта, уже встроен скрипт, который после установки переносит содержимое папки на общий рабочий стол: больше ничего делать не нужно. Скрипт ниже пригодится, только если вы создаёте файл ответа с нуля.</p>
+
+                        <div class="code-collapse" id="extras-fold">
+                            <div class="code-collapse-inner">
+                                <div class="code-block">
+                                <div class="code-bar">
+                                <span class="code-title">PowerShell</span>
+                                <button type="button" class="download-btn code-copy" data-copy-target="extras-script">Копировать</button>
+                                </div>
+
+                                <pre class="code-pre" id="extras-script">$dest = 'C:\Users\Public\Desktop'
 New-Item -ItemType Directory -Path $dest -Force | Out-Null
 
 $src = Get-PSDrive -PSProvider FileSystem |
@@ -155,7 +174,31 @@ if ($src) {
 } else {
     Write-Host 'Установочная флешка с папкой extras не найдена.'
 }</pre>
-                        <p class="code-note">Скрипт ищет установочную флешку по папке extras и файлу setup.exe или sources\boot.wim.</p>
+                                </div>
+                            </div>
+                            <button type="button" class="card-go code-expand" data-open-label="свернуть скрипт" aria-expanded="false" aria-controls="extras-fold">показать весь скрипт</button>
+                        </div>
+
+                        <div class="note-block">
+                            <span class="note-label">Свой файл с нуля</span>
+                            <p>Вставьте скрипт в генераторе файла ответа, в раздел <code>FirstLogon</code> scripts: в поле Run, формат файла .ps1. Он ищет установочную флешку по папке extras и файлу setup.exe или sources\boot.wim.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="substep">
+                        <h4 class="substep-title"><span class="substep-num">2.3</span> Программы двойным кликом</h4>
+                        <p class="step-text">Скачайте установщик и положите в папку extras. После установки Windows запустите его двойным кликом и подтвердите запрос прав администратора: откроется список программ. Стрелки перемещают, Пробел отмечает, Enter запускает установку. По умолчанию ничего не выбрано.</p>
+                        <div class="card-actions is-row">
+                            <a href="assets/files/install-apps.cmd" download="install-apps.cmd" class="download-btn install-btn">скачать установщик</a>
+                        </div>
+
+                        <div class="demo-screen">
+                        <video autoplay muted loop playsinline preload="metadata" poster="assets/video/install-apps.jpg" width="1920" height="1080" aria-label="Запуск установщика и выбор программ из списка">
+                            <source src="assets/video/install-apps.mp4" type="video/mp4">
+                            <source src="assets/video/install-apps.webm" type="video/webm">
+                        </video>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -172,9 +215,9 @@ if ($src) {
                                 <span class="tag-badge open-source">open source</span>
                             </div>
                             <p>Утилита для создания загрузочных USB-накопителей. Поддерживает образы Windows, Linux и UEFI.</p>
-                            <div class="btn-row">
-                                <a href="https://rufus.ie/ru/" target="_blank" rel="noopener noreferrer" class="download-btn">Официальный сайт</a>
-                                <a href="https://github.com/pbatard/rufus/releases" target="_blank" rel="noopener noreferrer" class="download-btn">GitHub</a>
+                            <div class="card-actions is-row">
+                                <a href="https://rufus.ie/ru/" target="_blank" rel="noopener noreferrer" class="card-go">официальный сайт</a>
+                                <a href="https://github.com/pbatard/rufus/releases" target="_blank" rel="noopener noreferrer" class="card-go">GitHub</a>
                             </div>
                         </div>
                         <div class="step-art" aria-hidden="true">
@@ -188,119 +231,32 @@ if ($src) {
 
     <section id="soft" class="content-section">
         <h2>Soft &amp; Utils</h2>
-        <p class="section-description">Базовые программы для комфортной работы за ПК, инструменты разработчика и утилиты для игр.</p>
 
-        <h2 class="sub-heading head-soft" id="soft-base">Базовые программы</h2>
-
-        <div class="software-grid grid-soft">
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/utorrent.svg" alt="">
-                <h3>µTorrent</h3>
-                <p>Торрент-клиент.</p>
-                <a href="https://www.utorrent.com/intl/ru/" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/discord.svg" alt="">
-                <h3>Discord</h3>
-                <p>Голосовой и текстовый чат.</p>
-                <a href="https://discord.com/download" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/spotify.svg" alt="">
-                <h3>Spotify</h3>
-                <p>Музыка и подкасты.</p>
-                <a href="https://www.spotify.com/by-ru/download/windows/" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/obsidian.svg" alt="">
-                <h3>Obsidian</h3>
-                <p>Заметки и база знаний.</p>
-                <a href="https://obsidian.md/download" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/nvidia.svg" alt="">
-                <h3>NVIDIA APP</h3>
-                <p>Драйверы и настройки видеокарты.</p>
-                <a href="https://www.nvidia.com/en-eu/software/nvidia-app/" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/winrar.svg" alt="">
-                <h3>WinRAR</h3>
-                <p>Архиватор.</p>
-                <a href="https://www.win-rar.com/start.html?&L=4" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/steam.svg" alt="">
-                <h3>Steam</h3>
-                <p>Магазин и библиотека игр.</p>
-                <a href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/obs.svg" alt="">
-                <div class="card-header"><h3>OBS Studio</h3><span class="tag-badge open-source">open source</span></div>
-                <p>Запись экрана и стримы.</p>
-                <a href="https://obsproject.com/ru/download" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/vac.svg" alt="">
-                <h3>Virtual Audio Cable</h3>
-                <p>Виртуальные аудиоканалы.</p>
-                <a href="https://vac.muzychenko.net/en/download.htm" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-        </div>
-
-        <h2 class="sub-heading head-code" id="soft-code">ПО для кодинга</h2>
-
-        <div class="software-grid grid-code">
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/vscode.svg" alt="">
-                <div class="card-header"><h3>VS Code</h3><span class="tag-badge open-source">open source</span></div>
-                <p>Легкий, но невероятно мощный редактор кода от Microsoft.</p>
-                <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/python.svg" alt="">
-                <h3>Python</h3>
-                <p>Интерпретатор одного из самых популярных языков программирования.</p>
-                <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/pycharm.svg" alt="">
-                <h3>PyCharm</h3>
-                <p>Интегрированная среда разработки (IDE) для Python от JetBrains.</p>
-                <a href="https://www.jetbrains.com/pycharm/" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/android-studio.svg" alt="">
-                <h3>Android Studio</h3>
-                <p>Официальная среда разработки для создания приложений под Android.</p>
-                <a href="https://developer.android.com/studio?hl=ru" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/git.svg" alt="">
-                <div class="card-header"><h3>Git</h3><span class="tag-badge open-source">open source</span></div>
-                <p>Распределенная система управления версиями файлов.</p>
-                <a href="https://git-scm.com/install/windows" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card has-logo">
-                <img class="card-logo" src="logos/nodejs.svg" alt="">
-                <h3>NodeJS</h3>
-                <p>Программная платформа, основанная на движке V8, для выполнения JavaScript.</p>
-                <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
+        <div class="tile-grid">
+            <a class="tile" href="soft/base.html">
+                <div class="tile-tag"><span class="tile-dots">···</span><span>8 программ</span></div>
+                <div class="tile-art"><img src="assets/images/tiles/base.png" alt="" width="360" height="480" loading="lazy"></div>
+                <h3>Базовое ПО</h3>
+                <p>Торренты, мессенджеры, архиваторы и всё для старта.</p>
+            </a>
+            <a class="tile" href="soft/diagnostics.html">
+                <div class="tile-tag"><span class="tile-dots">···</span><span>6 программ</span></div>
+                <div class="tile-art"><img src="assets/images/tiles/diag.png" alt="" width="360" height="480" loading="lazy"></div>
+                <h3>Диагностика</h3>
+                <p>Мониторинг, стресс-тесты и проверка дисков.</p>
+            </a>
+            <a class="tile" href="soft/code.html">
+                <div class="tile-tag"><span class="tile-dots">···</span><span>6 программ</span></div>
+                <div class="tile-art"><img src="assets/images/tiles/code.png" alt="" width="360" height="480" loading="lazy"></div>
+                <h3>ПО для кода</h3>
+                <p>Редакторы, языки и инструменты разработчика.</p>
+            </a>
+            <a class="tile" href="soft/games.html">
+                <div class="tile-tag"><span class="tile-dots">···</span><span>3 программы</span></div>
+                <div class="tile-art"><img src="assets/images/tiles/games.png" alt="" width="360" height="480" loading="lazy"></div>
+                <h3>Утилиты для игр</h3>
+                <p>Геймпады, DLSS и тонкая настройка.</p>
+            </a>
         </div>
 
         <h2 class="sub-heading head-alt" id="soft-alt">Open source альтернативы</h2>
@@ -312,87 +268,84 @@ if ($src) {
                         <div class="alt-title-row"><h3>Crafting Apps</h3><span class="tag-badge open-source">open source</span></div>
                         <span class="alt-by">by ArtCraft</span>
                     </div>
-                    <div class="icon-stack" aria-hidden="true">
-                        <img src="logos/artcraft/PhotoCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/VectorCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/FilmCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/LightCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/PdfCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/EffectCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/DesignCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/FigCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/WordCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/SoundCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/DeckCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/CADCraft.png" alt="" loading="lazy">
-                        <img src="logos/artcraft/GridCraft.png" alt="" loading="lazy">
-                    </div>
                 </div>
                 <p>Набор нативных, легких, приложений для работы с изображениями, графикой, видео, звуком, документами и таблицами на Rust. Бесплатные, с открытым кодом и без встроенного браузера внутри. Многие пока в разработке или ранней альфе.</p>
-                <div class="btn-row">
-                    <a href="https://getartcraft.com/apps" target="_blank" rel="noopener noreferrer" class="download-btn btn-primary">Все приложения</a>
-                    <a href="https://github.com/storytold/craft-launcher" target="_blank" rel="noopener noreferrer" class="download-btn">ArtCraft Launcher (GitHub)</a>
+                <div class="icon-stack" aria-hidden="true">
+                    <img src="assets/logos/artcraft/PhotoCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/VectorCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/FilmCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/LightCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/PdfCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/EffectCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/DesignCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/FigCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/WordCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/SoundCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/DeckCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/CADCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/GridCraft.png" alt="" loading="lazy">
+                </div>
+                <div class="card-actions">
+                    <a href="https://getartcraft.com/apps" target="_blank" rel="noopener noreferrer" class="card-go">все приложения</a>
+                    <a href="https://github.com/storytold/craft-launcher" target="_blank" rel="noopener noreferrer" class="card-go">лаунчер (GitHub)</a>
                 </div>
             </div>
 
             <div class="software-card alt-voice">
                 <div class="card-header"><h3>VoiceStudio</h3><span class="tag-badge open-source">open source</span></div>
-                <p>Локальная студия озвучки: клонирование и дизайн голоса, дубляж видео, транскрипция и аудиокниги на 646 языках. Без аккаунта и облака.</p>
-                <div class="btn-row">
-                    <a href="https://voicestudio.sh/" target="_blank" rel="noopener noreferrer" class="download-btn">Официальный сайт</a>
-                    <a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener noreferrer" class="download-btn">GitHub</a>
+                <p>Локальная студия озвучки, аналог ElevenLabs: клонирование и дизайн голоса, дубляж видео, транскрипция и аудиокниги на 646 языках. Без аккаунта и облака.</p>
+                <div class="card-actions">
+                    <a href="https://voicestudio.sh/" target="_blank" rel="noopener noreferrer" class="card-go">официальный сайт</a>
+                    <a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener noreferrer" class="card-go">GitHub</a>
                 </div>
             </div>
-        </div>
 
-        <h2 class="sub-heading head-games" id="soft-games">Утилиты для игр</h2>
-
-        <div class="software-grid grid-games">
-            <div class="software-card">
-                <h3>DS4Windows</h3>
-                <p>Эмулятор геймпадов — позволяет использовать контроллер PlayStation на ПК как Xbox-совместимый.</p>
-                <a href="https://ds4-windows.com/" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать</a>
-            </div>
-
-            <div class="software-card">
-                <div class="card-header"><h3>DLSS Swapper</h3><span class="tag-badge open-source">open source</span></div>
-                <p>Замена библиотеки DLSS на самую актуальную версию в одиночных играх для улучшения качества картинки.</p>
-                <a href="https://github.com/beeradmoore/dlss-swapper" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать с GitHub</a>
-            </div>
-
-            <div class="software-card">
-                <div class="card-header"><h3>DLSSTweaks</h3><span class="tag-badge open-source">open source</span></div>
-                <p>Тонкая настройка DLSS: принудительное включение DLAA, изменение режимов и параметров масштабирования.</p>
-                <a href="https://github.com/emoose/DLSSTweaks/releases" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать с GitHub</a>
+            <div class="software-card alt-card alt-free">
+                <div class="card-header"><h3>FreeField</h3><span class="tag-badge open-source">open source</span></div>
+                <p>Открытая студия генерации изображений, видео, VFX и звука на базе ComfyUI и открытых моделей, альтернатива Higgsfield. Запускается на своей видеокарте или в облаке.</p>
+                <div class="card-actions">
+                    <a href="https://github.com/neuregex/freefield" target="_blank" rel="noopener noreferrer" class="card-go">GitHub</a>
+                </div>
             </div>
         </div>
     </section>
 
     <section id="proxy" class="content-section">
-        <h2>Proxy & VPN</h2>
-        <p class="section-description">Инструменты для безопасного серфинга в сети.</p>
+        <h2>Proxy &amp; VPN</h2>
 
         <div class="software-grid">
-           <div class="software-card card-wide amnezia-card">
+            <div class="software-card card-full amnezia-card">
                 <div class="card-header"><h3>Amnezia VPN</h3><span class="tag-badge open-source">open source</span></div>
                 <p>Бесплатный клиент для создания собственного VPN на личном сервере.</p>
-                <div class="btn-row">
-                    <a href="https://amnezia.org/ru" target="_blank" rel="noopener noreferrer" class="download-btn amnezia-ghost">Официальный сайт</a>
-                    <a href="https://github.com/amnezia-vpn/amneziawg-windows-client/releases" target="_blank" rel="noopener noreferrer" class="download-btn amnezia-ghost">AmneziaWG (GitHub)</a>
-                    <a href="https://github.com/ImMALWARE/bash-warp-generator/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="download-btn amnezia-solid">Генератор конфига Cloudflare WARP</a>
+                <div class="card-actions is-row">
+                    <a href="https://amnezia.org/ru" target="_blank" rel="noopener noreferrer" class="card-go">официальный сайт</a>
+                    <a href="https://github.com/amnezia-vpn/amneziawg-windows-client/releases" target="_blank" rel="noopener noreferrer" class="card-go">AmneziaWG (GitHub)</a>
+                    <a href="https://github.com/ImMALWARE/bash-warp-generator/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="card-go">генератор конфига Cloudflare WARP</a>
+                </div>
+            </div>
+
+            <div class="software-card card-full">
+                <h3>Happ</h3>
+                <p>Кроссплатформенный клиент на ядре Xray: подключение по подписке, поддерживает VLESS (Reality), VMess, Trojan и Shadowsocks.</p>
+                <div class="card-actions">
+                    <a href="https://www.happ.su/main/ru" target="_blank" rel="noopener noreferrer" class="card-go">официальный сайт</a>
                 </div>
             </div>
 
             <div class="software-card">
                 <h3>VPNLY</h3>
                 <p>Удобное и полностью бесплатное VPN-расширение для браузера.</p>
-                <a href="https://chromewebstore.google.com/detail/бесплатный-vpn-proxy-vpnl/lneaocagcijjdpkcabeanfpdbmapcjjg?hl=ru" target="_blank" rel="noopener noreferrer" class="download-btn">Установить расширение</a>
+                <div class="card-actions">
+                    <a href="https://chromewebstore.google.com/detail/бесплатный-vpn-proxy-vpnl/lneaocagcijjdpkcabeanfpdbmapcjjg?hl=ru" target="_blank" rel="noopener noreferrer" class="card-go">установить расширение</a>
+                </div>
             </div>
 
             <div class="software-card">
                 <div class="card-header"><h3>Zapret</h3><span class="tag-badge open-source">open source</span></div>
                 <p>Мощный инструмент для обхода DPI-блокировок (помогает с YouTube, Discord и др.).</p>
-                <a href="https://github.com/Flowseal/zapret-discord-youtube" target="_blank" rel="noopener noreferrer" class="download-btn">Скачать с GitHub</a>
+                <div class="card-actions">
+                    <a href="https://github.com/Flowseal/zapret-discord-youtube" target="_blank" rel="noopener noreferrer" class="card-go">скачать с GitHub</a>
+                </div>
             </div>
 
             <div class="globe-cell" aria-hidden="true">
@@ -403,25 +356,38 @@ if ($src) {
 
     <section id="web" class="content-section">
         <h2>Web tools</h2>
-        <p class="section-description">Онлайн-инструменты для файлов, кода и медиа — без установки программ.</p>
 
         <div class="software-grid">
             <div class="software-card">
                 <h3>iLovePDF</h3>
                 <p>Конвертация, объединение, сжатие и редактирование PDF и DOCX прямо в браузере.</p>
-                <a href="https://www.ilovepdf.com/ru/word_to_pdf" target="_blank" rel="noopener noreferrer" class="download-btn">Открыть</a>
+                <div class="card-actions">
+                    <a href="https://www.ilovepdf.com/ru/word_to_pdf" target="_blank" rel="noopener noreferrer" class="card-go">открыть</a>
+                </div>
             </div>
 
             <div class="software-card">
                 <h3>HTML Validator</h3>
                 <p>Онлайн-инструмент для проверки корректности и валидности HTML-кода.</p>
-                <a href="https://www.freeformatter.com/html-validator.html" target="_blank" rel="noopener noreferrer" class="download-btn">Открыть</a>
+                <div class="card-actions">
+                    <a href="https://www.freeformatter.com/html-validator.html" target="_blank" rel="noopener noreferrer" class="card-go">открыть</a>
+                </div>
             </div>
 
             <div class="software-card">
                 <div class="card-header"><h3>Cobalt</h3><span class="tag-badge open-source">open source</span></div>
                 <p>Скачивает видео и аудио с YouTube, VK, TikTok, Twitter и десятков других платформ — быстро и без рекламы.</p>
-                <a href="https://cobalt.tools/" target="_blank" rel="noopener noreferrer" class="download-btn">Открыть</a>
+                <div class="card-actions">
+                    <a href="https://cobalt.tools/" target="_blank" rel="noopener noreferrer" class="card-go">открыть</a>
+                </div>
+            </div>
+
+            <div class="software-card">
+                <h3>GrainRad</h3>
+                <p>Эффекты ASCII, дизеринга и ретро-графики в реальном времени прямо в браузере.</p>
+                <div class="card-actions">
+                    <a href="https://grainrad.com/" target="_blank" rel="noopener noreferrer" class="card-go">открыть</a>
+                </div>
             </div>
         </div>
     </section>
@@ -454,12 +420,17 @@ if ($src) {
         </a>
     </nav>
 
-    <script src="script.js"></script>
-    <script src="dither.js"></script>
-    <script src="ascii.js"></script>
-    <script src="usb.js"></script>
-    <script src="globe.js"></script>
-    <script src="steps.js"></script>
-    <script src="copy.js"></script>
+    <script src="js/script.js?v=20261142"></script>
+    <script src="js/dither.js?v=20261142"></script>
+    <script src="js/ascii.js?v=20261142"></script>
+    <script src="js/usb.js?v=20261142"></script>
+    <script src="js/globe.js?v=20261142"></script>
+    <script src="js/steps.js?v=20261142"></script>
+    <script src="js/copy.js?v=20261142"></script>
+    <script src="js/demo.js?v=20261142"></script>
+    <script src="js/cardlink.js?v=20261142"></script>
+    <script src="js/focus.js?v=20261142"></script>
+    <script src="js/fold.js?v=20261142"></script>
+    <script src="js/restore.js?v=20261142"></script>
 </body>
 </html>

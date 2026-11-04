@@ -72,7 +72,7 @@
         const rc = canvas.getBoundingClientRect();
         const rp = cell.getBoundingClientRect();
         const cw = rp.width, ch = rp.height;
-        const R = Math.min(ch * 0.82, cw * 0.62) / PX;
+        const R = Math.min(ch * 0.82, cw * 0.62, (cw * 0.6 - 12) / 1.05) / PX;
         geo = {
             cx: (rp.left - rc.left + cw * 0.4) / PX,
             cy: (rp.top - rc.top + ch * 0.5) / PX,
