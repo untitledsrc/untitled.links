@@ -10,6 +10,7 @@
     cell.appendChild(asciiCanvas);
     const actx = asciiCanvas.getContext('2d');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const schemeQuery = window.matchMedia('(prefers-color-scheme: light)');
 
     const PX = 2;
     const FPS = 30;
@@ -17,7 +18,7 @@
     const ASCII_FPS_ACTIVE = 30;
     const POINTER_R = 80;
     const RAMP = ' .:-=+*#%@';
-    const GLITCH = '01<>/\{}[]#$%&*+=';
+    const GLITCH = '01<>/\\{}[]#$%&*+=';
     const FONT_SIZE = 10;
     const LINE_H = 11;
     const FONT = `${FONT_SIZE}px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`;
@@ -64,8 +65,8 @@
         if (light === lastLight) return;
         lastLight = light;
         const v = getComputedStyle(document.body).getPropertyValue('--text-color');
-        color = parseColor(v, light ? 0xFF1A1A1A : 0xFFF0F0F0);
-        inkCss = v.trim() || (light ? '#1a1a1a' : '#f0f0f0');
+        color = parseColor(v, light ? 0xFF1E1E1E : 0xFFF0F0F0);
+        inkCss = v.trim() || (light ? '#1e1e1e' : '#f0f0f0');
     }
 
     function layout() {
@@ -162,7 +163,7 @@
         bez([0, 1], [-0.5, 0.86], [-1, 0.58], [-1, 0.04], 16);
         pts.push([-1, -0.74]);
         bez([-1, -0.74], [-0.6, -0.74], [-0.3, -0.82], [0, -1], 10);
-        return pts.map(p => [geo.sx + p[0] * k * geo.sh, geo.sy + p[1] * geo.sh]);
+        return pts.map(p => [geo.sx + p[0] * k * geo.sh, geo.sy + p[1] * k * geo.sh]);
     }
 
     function buildShield() {
@@ -308,20 +309,20 @@
         actx.fillStyle = inkCss;
 
         for (let i = 0; i < asciiCells.length; i++) {
-            const cell = asciiCells[i];
+            const item = asciiCells[i];
             let infl = 0, dx = 0, dy = 0, d = 1;
             if (live) {
-                dx = cell.x + asciiCw / 2 - px;
-                dy = cell.y + LINE_H / 2 - py;
+                dx = item.x + asciiCw / 2 - px;
+                dy = item.y + LINE_H / 2 - py;
                 d = Math.sqrt(dx * dx + dy * dy) || 1;
                 infl = Math.max(0, 1 - d / POINTER_R) * strength;
             }
 
-            let sc = cell.c, sr = cell.r;
+            let sc = item.c, sr = item.r;
             if (infl > 0) {
                 const shift = infl * infl * 4.5;
-                sc = Math.round(cell.c - (dx / d) * shift * (LINE_H / asciiCw));
-                sr = Math.round(cell.r - (dy / d) * shift);
+                sc = Math.round(item.c - (dx / d) * shift * (LINE_H / asciiCw));
+                sr = Math.round(item.r - (dy / d) * shift);
             }
 
             let v = field(sc, sr, t, band);
@@ -333,16 +334,16 @@
             }
 
             let ch = RAMP[Math.min(RAMP.length - 1, Math.floor(v * RAMP.length))];
-            if (hash(cell.c, cell.r, tick) < 0.025) {
-                ch = GLITCH[Math.floor(hash(cell.r, cell.c, tick + 7) * GLITCH.length)];
+            if (hash(item.c, item.r, tick) < 0.025) {
+                ch = GLITCH[Math.floor(hash(item.r, item.c, tick + 7) * GLITCH.length)];
                 v = Math.max(v, 0.7);
-            } else if (infl > 0.3 && hash(cell.c, cell.r, step) < infl * 0.22) {
-                ch = GLITCH[Math.floor(hash(cell.r, cell.c, step + 7) * GLITCH.length)];
+            } else if (infl > 0.3 && hash(item.c, item.r, step) < infl * 0.22) {
+                ch = GLITCH[Math.floor(hash(item.r, item.c, step + 7) * GLITCH.length)];
             }
             if (ch === ' ') continue;
 
             actx.globalAlpha = 0.25 + 0.75 * v;
-            actx.fillText(ch, cell.x, cell.y);
+            actx.fillText(ch, item.x, item.y);
         }
         actx.globalAlpha = 1;
     }
@@ -407,7 +408,7 @@
     }
 
     function update() {
-        const should = onScreen && !document.hidden && !reducedMotion && gw > 1;
+        const should = onScreen && !document.hidden && !reducedMotion && gw > 1 && cell.clientWidth > 0;
         if (should && !running) {
             running = true;
             requestAnimationFrame(frame);
@@ -417,7 +418,11 @@
     }
 
     function refresh() {
-        if (!cell.clientWidth) return;
+        if (!cell.clientWidth) {
+            onScreen = false;
+            update();
+            return;
+        }
         resize();
         draw(reducedMotion ? 0.6 : Math.floor(performance.now() / (1000 / FPS)) * ANGLE_STEP);
         drawAscii(reducedMotion ? 20 / ASCII_FPS : performance.now() / 1000);
@@ -444,11 +449,25 @@
         update();
     }
 
+    if (schemeQuery.addEventListener) {
+        schemeQuery.addEventListener('change', () => {
+            if (!cell.clientWidth || !gw) return;
+            requestAnimationFrame(() => {
+                readTheme();
+                draw(reducedMotion ? 0.6 : Math.floor(performance.now() / (1000 / FPS)) * ANGLE_STEP);
+                drawAscii(reducedMotion ? 20 / ASCII_FPS : performance.now() / 1000);
+            });
+        });
+    }
+
     if (!reducedMotion) {
         const setPointer = e => {
+            const r = cell.getBoundingClientRect();
+            const near = e.clientX >= r.left - POINTER_R && e.clientX <= r.right + POINTER_R &&
+                         e.clientY >= r.top - POINTER_R && e.clientY <= r.bottom + POINTER_R;
             pointer.tx = e.clientX;
             pointer.ty = e.clientY;
-            pointer.active = true;
+            pointer.active = near;
         };
         window.addEventListener('pointermove', setPointer, { passive: true });
         window.addEventListener('pointerdown', setPointer, { passive: true });

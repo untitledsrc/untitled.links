@@ -36,7 +36,7 @@
         display: flex;
     }
 
-    body {
+    body:has(.bottom-nav) {
         padding-bottom: 90px;
     }
 
@@ -54,7 +54,7 @@
     .ascii-hero { width: min(340px, 100%); aspect-ratio: 4 / 3; }
     .hero-text { font-size: 15px; }
 
-    .content-section { padding: 50px 15px 30px; }
+    .content-section { padding: 90px 15px; }
     .content-section h2 { font-size: 22px; }
 
     .software-grid { grid-template-columns: 1fr; }
@@ -76,7 +76,6 @@
     .step-text { font-size: 14px; margin-bottom: 18px; }
     .step-art { display: none; }
     .download-btn { padding: 11px 16px; min-height: 40px; font-size: 14px; }
-
 }
 
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
@@ -85,7 +84,7 @@
     header { padding: 8px 15px; }
 
     .bottom-nav { display: none; }
-    body { padding-bottom: 0; }
+    body:has(.bottom-nav) { padding-bottom: 0; }
 
     .nav-categories { display: flex !important; padding: 0 2px; overflow-x: auto; }
     .nav-mobile-label { display: none; }

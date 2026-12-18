@@ -7,17 +7,22 @@
     <title>Диагностика — untitled.links</title>
     <meta name="description" content="Мониторинг, стресс-тесты и проверка состояния железа.">
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#fdfdf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#beb2a0" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
     <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/icons/favicon.svg">
     <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="../css/style.css?v=20261136">
-    <link rel="stylesheet" href="../css/mobile.css?v=20261136">
+    <link rel="stylesheet" href="../css/style.css?v=20261160">
+    <link rel="stylesheet" href="../css/mobile.css?v=20261160">
 </head>
 <body>
     <script>
-        if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-theme');
+        (function () {
+            var q = window.matchMedia('(prefers-color-scheme: light)');
+            var apply = function () { document.body.classList.toggle('light-theme', q.matches); };
+            apply();
+            if (q.addEventListener) q.addEventListener('change', apply);
+        })();
     </script>
 
     <main class="content-section sub-page">
@@ -81,6 +86,6 @@
         </div>
     </footer>
 
-    <script src="../js/cardlink.js?v=20261136"></script>
+    <script src="../js/cardlink.js?v=20261160"></script>
 </body>
 </html>

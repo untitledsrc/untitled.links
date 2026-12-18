@@ -37,8 +37,8 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="css/style.css?v=20261142">
-    <link rel="stylesheet" href="css/mobile.css?v=20261142">
+    <link rel="stylesheet" href="css/style.css?v=20261160">
+    <link rel="stylesheet" href="css/mobile.css?v=20261160">
 </head>
 <body>
     <script>
@@ -49,7 +49,6 @@
 
     <header>
         <div class="nav-wrapper">
-
             <div class="nav-pill" id="nav-pill">
                 <div class="nav-categories" id="nav-categories">
                     <div class="nav-indicator" id="nav-indicator"></div>
@@ -68,15 +67,13 @@
         <div id="ascii-logo" class="ascii-hero" role="img" aria-label="untitled.links"></div>
 
         <div class="hero-text">
-            <p><strong>untitled.links</strong> — удобный агрегатор проверенных приложений и программ, которые пригодятся сразу после установки ОС.</p>
-            <p>Здесь можно <a href="#windows">создать загрузочную флешку</a> с Windows. А после, подобрать нужные <a href="#soft">программы</a>, <a href="#proxy">средства обхода блокировок</a> и <a href="#web">веб-инструменты</a>.</p>
+            <p>Здесь можно <a href="#windows">создать загрузочную флешку</a> с Windows. А после — подобрать нужные <a href="#soft">программы</a>, <a href="#proxy">VPN и proxy</a> и <a href="#web">веб-инструменты</a>.</p>
         </div>
         <a href="#windows" class="scroll-hint" aria-label="Прокрутить вниз">
             <span>scroll</span>
             <span class="arrow" aria-hidden="true">↓</span>
         </a>
     </main>
-
 
     <section id="windows" class="content-section">
         <h2>Windows</h2>
@@ -127,7 +124,7 @@
                                         autounattend.xml
                                     </div>
                                     <div class="win98-titlebar-buttons">
-                                        <div class="win98-btn-chrome" id="win98-close-btn" title="Закрыть">✕</div>
+                                        <button type="button" class="win98-btn-chrome" id="win98-close-btn" title="Закрыть" aria-label="Сменить фон окна">✕</button>
                                     </div>
                                 </div>
                                 <div class="win98-body">
@@ -140,6 +137,7 @@
                             </div>
                         </div>
                         </div>
+                        <a href="assets/files/autounattend-alt.xml" download="autounattend-alt.xml" class="card-go alt-file-link">скачать альтернативный</a>
                     </div>
 
                     <div class="substep">
@@ -261,52 +259,43 @@ if ($src) {
 
         <h2 class="sub-heading head-alt" id="soft-alt">Open source альтернативы</h2>
 
-        <div class="software-grid grid-alt">
-            <div class="software-card alt-card alt-big">
-                <div class="card-header alt-head">
-                    <div class="alt-title">
-                        <div class="alt-title-row"><h3>Crafting Apps</h3><span class="tag-badge open-source">open source</span></div>
-                        <span class="alt-by">by ArtCraft</span>
-                    </div>
+        <div class="story-row" id="soft-alt-row" tabindex="0" aria-label="Open source альтернативы, прокрутка вбок">
+            <article class="story">
+                <div class="story-head">
+                    <h3 class="story-title"><a href="https://getartcraft.com/apps" target="_blank" rel="noopener noreferrer">Crafting Apps</a></h3>
+                    <a href="https://github.com/storytold/craft-launcher" target="_blank" rel="noopener noreferrer" class="tag-badge gh-badge">github</a>
                 </div>
-                <p>Набор нативных, легких, приложений для работы с изображениями, графикой, видео, звуком, документами и таблицами на Rust. Бесплатные, с открытым кодом и без встроенного браузера внутри. Многие пока в разработке или ранней альфе.</p>
+                <p class="story-text">Набор нативных, легких приложений для работы с изображениями, графикой, видео, звуком, документами и таблицами на Rust. Бесплатные, с открытым кодом и без встроенного браузера внутри. Многие пока в разработке или ранней альфе.</p>
                 <div class="icon-stack" aria-hidden="true">
                     <img src="assets/logos/artcraft/PhotoCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/VectorCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/FilmCraft.png" alt="" loading="lazy">
                     <img src="assets/logos/artcraft/LightCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/PdfCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/EffectCraft.png" alt="" loading="lazy">
                     <img src="assets/logos/artcraft/DesignCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/EffectCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/VectorCraft.png" alt="" loading="lazy">
                     <img src="assets/logos/artcraft/FigCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/WordCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/FilmCraft.png" alt="" loading="lazy">
                     <img src="assets/logos/artcraft/SoundCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/PdfCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/WordCraft.png" alt="" loading="lazy">
                     <img src="assets/logos/artcraft/DeckCraft.png" alt="" loading="lazy">
                     <img src="assets/logos/artcraft/CADCraft.png" alt="" loading="lazy">
                     <img src="assets/logos/artcraft/GridCraft.png" alt="" loading="lazy">
                 </div>
-                <div class="card-actions">
-                    <a href="https://getartcraft.com/apps" target="_blank" rel="noopener noreferrer" class="card-go">все приложения</a>
-                    <a href="https://github.com/storytold/craft-launcher" target="_blank" rel="noopener noreferrer" class="card-go">лаунчер (GitHub)</a>
+            </article>
+            <article class="story">
+                <div class="story-head">
+                    <h3 class="story-title"><a href="https://voicestudio.sh/" target="_blank" rel="noopener noreferrer">VoiceStudio</a></h3>
+                    <a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener noreferrer" class="tag-badge gh-badge">github</a>
                 </div>
-            </div>
-
-            <div class="software-card alt-voice">
-                <div class="card-header"><h3>VoiceStudio</h3><span class="tag-badge open-source">open source</span></div>
-                <p>Локальная студия озвучки, аналог ElevenLabs: клонирование и дизайн голоса, дубляж видео, транскрипция и аудиокниги на 646 языках. Без аккаунта и облака.</p>
-                <div class="card-actions">
-                    <a href="https://voicestudio.sh/" target="_blank" rel="noopener noreferrer" class="card-go">официальный сайт</a>
-                    <a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener noreferrer" class="card-go">GitHub</a>
+                <p class="story-text">Локальная студия озвучки, аналог ElevenLabs: клонирование и дизайн голоса, дубляж видео, транскрипция и аудиокниги на 646 языках. Без аккаунта и облака.</p>
+            </article>
+            <article class="story">
+                <div class="story-head">
+                    <h3 class="story-title"><a href="https://github.com/neuregex/freefield" target="_blank" rel="noopener noreferrer">FreeField</a></h3>
+                    <a href="https://github.com/neuregex/freefield" target="_blank" rel="noopener noreferrer" class="tag-badge gh-badge">github</a>
                 </div>
-            </div>
-
-            <div class="software-card alt-card alt-free">
-                <div class="card-header"><h3>FreeField</h3><span class="tag-badge open-source">open source</span></div>
-                <p>Открытая студия генерации изображений, видео, VFX и звука на базе ComfyUI и открытых моделей, альтернатива Higgsfield. Запускается на своей видеокарте или в облаке.</p>
-                <div class="card-actions">
-                    <a href="https://github.com/neuregex/freefield" target="_blank" rel="noopener noreferrer" class="card-go">GitHub</a>
-                </div>
-            </div>
+                <p class="story-text">Открытая студия генерации изображений, видео, VFX и звука на базе ComfyUI и открытых моделей, альтернатива Higgsfield. Запускается на своей видеокарте или в облаке.</p>
+            </article>
         </div>
     </section>
 
@@ -389,6 +378,14 @@ if ($src) {
                     <a href="https://grainrad.com/" target="_blank" rel="noopener noreferrer" class="card-go">открыть</a>
                 </div>
             </div>
+
+            <div class="software-card">
+                <h3>Prompt Motion</h3>
+                <p>Галерея motion-видео с открытыми промптами: можно повторить готовый ролик или адаптировать промпт под свой проект.</p>
+                <div class="card-actions">
+                    <a href="https://prompt-motion.com/?tag=code" target="_blank" rel="noopener noreferrer" class="card-go">открыть</a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -405,7 +402,7 @@ if ($src) {
         </div>
     </footer>
 
-    <nav class="bottom-nav" id="bottom-nav">
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Быстрая навигация">
         <a href="#windows" class="bottom-nav-btn" data-section="windows" aria-label="Windows">
             <span>win</span>
         </a>
@@ -420,17 +417,17 @@ if ($src) {
         </a>
     </nav>
 
-    <script src="js/script.js?v=20261142"></script>
-    <script src="js/dither.js?v=20261142"></script>
-    <script src="js/ascii.js?v=20261142"></script>
-    <script src="js/usb.js?v=20261142"></script>
-    <script src="js/globe.js?v=20261142"></script>
-    <script src="js/steps.js?v=20261142"></script>
-    <script src="js/copy.js?v=20261142"></script>
-    <script src="js/demo.js?v=20261142"></script>
-    <script src="js/cardlink.js?v=20261142"></script>
-    <script src="js/focus.js?v=20261142"></script>
-    <script src="js/fold.js?v=20261142"></script>
-    <script src="js/restore.js?v=20261142"></script>
+    <script src="js/script.js?v=20261160"></script>
+    <script src="js/dither.js?v=20261160"></script>
+    <script src="js/ascii.js?v=20261160"></script>
+    <script src="js/usb.js?v=20261160"></script>
+    <script src="js/globe.js?v=20261160"></script>
+    <script src="js/steps.js?v=20261160"></script>
+    <script src="js/copy.js?v=20261160"></script>
+    <script src="js/demo.js?v=20261160"></script>
+    <script src="js/cardlink.js?v=20261160"></script>
+    <script src="js/focus.js?v=20261160"></script>
+    <script src="js/fold.js?v=20261160"></script>
+    <script src="js/restore.js?v=20261160"></script>
 </body>
 </html>

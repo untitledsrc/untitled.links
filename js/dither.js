@@ -106,7 +106,10 @@
     let resizeTimer;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => { resize(); updateOpacity(); }, 100);
+        resizeTimer = setTimeout(() => {
+            resize();
+            if (updateOpacity() > 0 && !running) start();
+        }, 100);
     });
 
     resize();

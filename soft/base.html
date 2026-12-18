@@ -7,17 +7,22 @@
     <title>Базовое ПО — untitled.links</title>
     <meta name="description" content="Базовые программы для комфортной работы за ПК после установки Windows.">
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#fdfdf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#beb2a0" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
     <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/icons/favicon.svg">
     <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="../css/style.css?v=20261136">
-    <link rel="stylesheet" href="../css/mobile.css?v=20261136">
+    <link rel="stylesheet" href="../css/style.css?v=20261160">
+    <link rel="stylesheet" href="../css/mobile.css?v=20261160">
 </head>
 <body>
     <script>
-        if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-theme');
+        (function () {
+            var q = window.matchMedia('(prefers-color-scheme: light)');
+            var apply = function () { document.body.classList.toggle('light-theme', q.matches); };
+            apply();
+            if (q.addEventListener) q.addEventListener('change', apply);
+        })();
     </script>
 
     <main class="content-section sub-page">
@@ -30,7 +35,7 @@
 
         <div class="app-grid grid-4">
             <div class="app">
-                <div class="app-head"><img class="app-icon" src="../assets/logos/utorrent.svg" alt="µTorrent"></div>
+                <div class="app-head"><img class="app-icon" src="../assets/logos/utorrent.svg" alt=""></div>
                 <h3 class="app-name">µTorrent</h3>
                 <p>Торрент-клиент.</p>
                 <div class="app-links">
@@ -38,7 +43,7 @@
                 </div>
             </div>
             <div class="app">
-                <div class="app-head"><img class="app-icon" src="../assets/logos/discord.svg" alt="Discord"></div>
+                <div class="app-head"><img class="app-icon" src="../assets/logos/discord.svg" alt=""></div>
                 <h3 class="app-name">Discord</h3>
                 <p>Голосовой и текстовый чат.</p>
                 <div class="app-links">
@@ -46,7 +51,7 @@
                 </div>
             </div>
             <div class="app">
-                <div class="app-head"><img class="app-icon" src="../assets/logos/spotify.svg" alt="Spotify"></div>
+                <div class="app-head"><img class="app-icon" src="../assets/logos/spotify.svg" alt=""></div>
                 <h3 class="app-name">Spotify</h3>
                 <p>Музыка и подкасты.</p>
                 <div class="app-links">
@@ -54,7 +59,7 @@
                 </div>
             </div>
             <div class="app">
-                <div class="app-head"><img class="app-icon" src="../assets/logos/obsidian.svg" alt="Obsidian"></div>
+                <div class="app-head"><img class="app-icon" src="../assets/logos/obsidian.svg" alt=""></div>
                 <h3 class="app-name">Obsidian</h3>
                 <p>Заметки и база знаний.</p>
                 <div class="app-links">
@@ -62,7 +67,7 @@
                 </div>
             </div>
             <div class="app">
-                <div class="app-head"><img class="app-icon" src="../assets/logos/nvidia.svg" alt="NVIDIA APP"></div>
+                <div class="app-head"><img class="app-icon" src="../assets/logos/nvidia.svg" alt=""></div>
                 <h3 class="app-name">NVIDIA APP</h3>
                 <p>Драйверы и настройки видеокарты.</p>
                 <div class="app-links">
@@ -70,7 +75,7 @@
                 </div>
             </div>
             <div class="app">
-                <div class="app-head"><img class="app-icon" src="../assets/logos/winrar.svg" alt="WinRAR"></div>
+                <div class="app-head"><img class="app-icon" src="../assets/logos/winrar.svg" alt=""></div>
                 <h3 class="app-name">WinRAR</h3>
                 <p>Архиватор.</p>
                 <div class="app-links">
@@ -78,7 +83,7 @@
                 </div>
             </div>
             <div class="app">
-                <div class="app-head"><img class="app-icon" src="../assets/logos/steam.svg" alt="Steam"></div>
+                <div class="app-head"><img class="app-icon" src="../assets/logos/steam.svg" alt=""></div>
                 <h3 class="app-name">Steam</h3>
                 <p>Магазин и библиотека игр.</p>
                 <div class="app-links">
@@ -86,14 +91,14 @@
                 </div>
             </div>
             <div class="app">
-                <div class="app-head"><img class="app-icon" src="../assets/logos/obs.svg" alt="OBS Studio"> <span class="tag-badge open-source">open source</span></div>
+                <div class="app-head"><img class="app-icon" src="../assets/logos/obs.svg" alt=""> <span class="tag-badge open-source">open source</span></div>
                 <h3 class="app-name">OBS Studio</h3>
                 <p>Запись экрана и стримы.</p>
                 <div class="app-links">
                     <a href="https://obsproject.com/ru/download" target="_blank" rel="noopener noreferrer" class="card-go">скачать</a>
                 </div>
             </div>
-            </div>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -103,6 +108,6 @@
         </div>
     </footer>
 
-    <script src="../js/cardlink.js?v=20261136"></script>
+    <script src="../js/cardlink.js?v=20261160"></script>
 </body>
 </html>

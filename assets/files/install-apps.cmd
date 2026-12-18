@@ -33,6 +33,7 @@ $groups = @(
         'app|7zip.7zip|7-Zip'
         'app|AmneziaVPN.AmneziaVPN|Amnezia VPN|https://amnezia.org/ru'
         'app|Happ.Happ|Happ'
+        'app|BlenderFoundation.Blender|Blender|https://www.blender.org/download/'
         'page|Zapret|https://github.com/Flowseal/zapret-discord-youtube/releases'
         'page|NVIDIA App|https://www.nvidia.com/en-eu/software/nvidia-app/'
         'page|AMD Software|https://www.amd.com/en/products/software/adrenalin.html'
@@ -56,6 +57,7 @@ $groups = @(
     ) }
     @{ Title = 'ПО для кода'; Items = @(
         'page|VS Code|https://code.visualstudio.com/'
+        'app|GitHub.GitHubDesktop|GitHub Desktop|https://desktop.github.com/'
         'page|Python|https://www.python.org/downloads/'
         'page|PyCharm|https://www.jetbrains.com/pycharm/download/'
         'page|Android Studio|https://developer.android.com/studio?hl=ru'

@@ -4,6 +4,7 @@
 
     const ctx = canvas.getContext('2d');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const schemeQuery = window.matchMedia('(prefers-color-scheme: light)');
 
     const W = 72, H = 90, CELL = 4, DOT = 3;
     const HALF_H = 27, HALF_W = HALF_H * W / H;
@@ -11,7 +12,7 @@
     const CENTER_Y = 3.5;
     const LIGHT = [-0.55, 0.75, 0.55];
     const DARK_INK = 0xFFF0F0F0;
-    const LIGHT_INK = 0xFF1A1A1A;
+    const LIGHT_INK = 0xFF1E1E1E;
 
     canvas.width = W * CELL;
     canvas.height = H * CELL;
@@ -260,6 +261,14 @@
 
     render(1.2);
     canvas.classList.add('is-ready');
+
+    if (schemeQuery.addEventListener) {
+        schemeQuery.addEventListener('change', () => {
+            if (!running) {
+                requestAnimationFrame(() => render(reducedMotion ? 1.2 : performance.now() / 1000));
+            }
+        });
+    }
 
     if ('IntersectionObserver' in window) {
         new IntersectionObserver(entries => {

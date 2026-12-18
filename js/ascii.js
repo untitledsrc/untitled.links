@@ -12,6 +12,7 @@
     const GLYPH_LINES = ['untitled', '.links'];
     const FONT_FAMILY = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const schemeQuery = window.matchMedia('(prefers-color-scheme: light)');
 
     const SCATTER = 0.7;
     const SPREAD = 1.3;
@@ -28,10 +29,16 @@
     let cols = 0, rows = 0, cw = 8, ch = 14, width = 0, height = 0, dpr = 1, fontSize = 12;
     let logoCols = 0, logoRows = 0;
     let base = new Float32Array(0);
+    let inkColor = '#f0f0f0';
+    let isCleared = false;
 
     const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
     let strength = 0;
     let running = false;
+
+    function updateInk() {
+        inkColor = getComputedStyle(document.body).color;
+    }
 
     function buildBase() {
         const rect = logoEl.getBoundingClientRect();
@@ -92,7 +99,9 @@
         ch = Math.round(fontSize * 1.2);
         cols = Math.ceil(width / cw);
         rows = Math.ceil(height / ch);
+        updateInk();
         buildBase();
+        isCleared = false;
         draw(performance.now() / 1000);
     }
 
@@ -112,7 +121,6 @@
     function drawIntro(introT, t, lc0, lr0) {
         const step = Math.floor(t * 9);
         const fadeIn = smooth(introT / 0.5);
-        ctx.fillStyle = getComputedStyle(document.body).color;
 
         for (let lr = 0; lr < logoRows; lr++) {
             for (let lc = 0; lc < logoCols; lc++) {
@@ -195,17 +203,24 @@
     }
 
     function draw(t) {
-        ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = getComputedStyle(document.body).color;
-        ctx.font = `${fontSize}px ${FONT_FAMILY}`;
-        ctx.textBaseline = 'top';
-
         const logo = logoEl.getBoundingClientRect();
         const lc0 = Math.round(logo.left / cw);
         const lr0 = Math.round(logo.top / ch);
         const heroBottom = heroEl.getBoundingClientRect().bottom;
 
-        if (strength < 0.01 && introDone && (logo.bottom < 0 || logo.top > height)) return;
+        if (strength < 0.01 && introDone && (logo.bottom < 0 || logo.top > height)) {
+            if (!isCleared) {
+                ctx.clearRect(0, 0, width, height);
+                isCleared = true;
+            }
+            return;
+        }
+        isCleared = false;
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = inkColor;
+        ctx.font = `${fontSize}px ${FONT_FAMILY}`;
+        ctx.textBaseline = 'top';
 
         const R = Math.max(80, Math.min(width, height) * 0.1);
         const step = Math.floor(t * 14);
@@ -330,6 +345,16 @@
     window.addEventListener('pointercancel', () => { pointer.active = false; });
     document.documentElement.addEventListener('mouseleave', () => { pointer.active = false; });
     window.addEventListener('blur', () => { pointer.active = false; });
+
+    if (schemeQuery.addEventListener) {
+        schemeQuery.addEventListener('change', () => {
+            requestAnimationFrame(() => {
+                updateInk();
+                isCleared = false;
+                draw(reducedMotion ? 0 : performance.now() / 1000);
+            });
+        });
+    }
 
     if (reducedMotion) {
         window.addEventListener('scroll', () => draw(0), { passive: true });
