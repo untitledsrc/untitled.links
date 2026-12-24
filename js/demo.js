@@ -5,13 +5,8 @@
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     videos.forEach(video => {
-        if (reduced) {
-            video.removeAttribute('autoplay');
-            video.pause();
-            video.controls = true;
-            return;
-        }
-        if (!('IntersectionObserver' in window)) return;
+        if (reduced || !('IntersectionObserver' in window)) return;
+        video.controls = false;
         new IntersectionObserver(entries => {
             const visible = entries[entries.length - 1].isIntersecting;
             if (visible) {

@@ -88,7 +88,7 @@
 
     .nav-categories { display: flex !important; padding: 0 2px; overflow-x: auto; }
     .nav-mobile-label { display: none; }
-    .nav-link { flex: none; padding: 0 12px; white-space: nowrap; }
+    .nav-link { flex: 1 0 auto; padding: 0 20px; white-space: nowrap; }
 
     .hero {
         flex-direction: row;

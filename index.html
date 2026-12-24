@@ -8,19 +8,19 @@
     <meta name="description" content="Агрегатор проверенных программ и инструментов после переустановки Windows: загрузочная флешка, софт, обход блокировок и веб-инструменты.">
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#beb2a0" media="(prefers-color-scheme: light)">
-    <link rel="canonical" href="https://maxnstr.github.io/Clarity/">
+    <link rel="canonical" href="https://untitledsrc.github.io/untitled.links/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="untitled.links">
     <meta property="og:title" content="untitled.links">
     <meta property="og:description" content="Загрузочная флешка с Windows, базовый софт, обход блокировок и веб-инструменты в одном месте.">
-    <meta property="og:url" content="https://maxnstr.github.io/Clarity/">
+    <meta property="og:url" content="https://untitledsrc.github.io/untitled.links/">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:image" content="https://maxnstr.github.io/Clarity/assets/images/og.png">
+    <meta property="og:image" content="https://untitledsrc.github.io/untitled.links/assets/images/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="untitled.links — загрузочная флешка, софт, обход блокировок и веб-инструменты">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://maxnstr.github.io/Clarity/assets/images/og.png">
+    <meta name="twitter:image" content="https://untitledsrc.github.io/untitled.links/assets/images/og.png">
     <meta name="twitter:title" content="untitled.links">
     <meta name="twitter:description" content="Загрузочная флешка с Windows, базовый софт, обход блокировок и веб-инструменты в одном месте.">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -37,8 +37,8 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="css/style.css?v=20261160">
-    <link rel="stylesheet" href="css/mobile.css?v=20261160">
+    <link rel="stylesheet" href="css/style.css?v=20261164">
+    <link rel="stylesheet" href="css/mobile.css?v=20261162">
 </head>
 <body>
     <script>
@@ -54,7 +54,7 @@
                     <div class="nav-indicator" id="nav-indicator"></div>
                     <a href="#windows" class="nav-link">Windows</a>
                     <a href="#soft" class="nav-link">Soft &amp; Utils</a>
-                    <a href="#proxy" class="nav-link">Proxy & VPN</a>
+                    <a href="#proxy" class="nav-link">Proxy &amp; VPN</a>
                     <a href="#web" class="nav-link">Web tools</a>
                 </div>
 
@@ -137,7 +137,6 @@
                             </div>
                         </div>
                         </div>
-                        <a href="assets/files/autounattend-alt.xml" download="autounattend-alt.xml" class="card-go alt-file-link">скачать альтернативный</a>
                     </div>
 
                     <div class="substep">
@@ -186,15 +185,27 @@ if ($src) {
 
                     <div class="substep">
                         <h4 class="substep-title"><span class="substep-num">2.3</span> Программы двойным кликом</h4>
-                        <p class="step-text">Скачайте установщик и положите в папку extras. После установки Windows запустите его двойным кликом и подтвердите запрос прав администратора: откроется список программ. Стрелки перемещают, Пробел отмечает, Enter запускает установку. По умолчанию ничего не выбрано.</p>
-                        <div class="card-actions is-row">
-                            <a href="assets/files/install-apps.cmd" download="install-apps.cmd" class="download-btn install-btn">скачать установщик</a>
+                        <p class="step-text">Скачайте один из двух установщиков и положите в папку extras. После установки Windows запустите его двойным кликом и подтвердите запрос прав администратора: откроется список программ. По умолчанию ничего не выбрано.</p>
+                        <div class="software-grid">
+                            <div class="software-card">
+                                <h3>Вариант 1: в консоли</h3>
+                                <p>Один файл, управление с клавиатуры. Стрелки перемещают, Пробел отмечает, Enter запускает установку.</p>
+                                <div class="card-actions">
+                                    <a href="assets/files/install-apps.cmd" download="install-apps.cmd" class="download-btn install-btn">скачать .cmd</a>
+                                </div>
+                            </div>
+                            <div class="software-card">
+                                <h3>Вариант 2: с окном</h3>
+                                <p>Обычное окно, управление мышью, есть подбор программы для видеокарты. Распакуйте архив и запустите install-apps-gui.cmd, оба файла держите в одной папке.</p>
+                                <div class="card-actions">
+                                    <a href="assets/files/install-apps-gui.zip" download="install-apps-gui.zip" class="download-btn install-btn">скачать .zip</a>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="demo-screen">
-                        <video autoplay muted loop playsinline preload="metadata" poster="assets/video/install-apps.jpg" width="1920" height="1080" aria-label="Запуск установщика и выбор программ из списка">
+                        <video controls muted loop playsinline preload="none" poster="assets/video/install-apps.jpg" width="1920" height="1080" aria-label="Вариант 1: запуск установщика и выбор программ из списка">
                             <source src="assets/video/install-apps.mp4" type="video/mp4">
-                            <source src="assets/video/install-apps.webm" type="video/webm">
                         </video>
                         </div>
                     </div>
@@ -233,25 +244,25 @@ if ($src) {
         <div class="tile-grid">
             <a class="tile" href="soft/base.html">
                 <div class="tile-tag"><span class="tile-dots">···</span><span>8 программ</span></div>
-                <div class="tile-art"><img src="assets/images/tiles/base.png" alt="" width="360" height="480" loading="lazy"></div>
+                <div class="tile-art"><canvas data-tile="apps" aria-hidden="true"></canvas></div>
                 <h3>Базовое ПО</h3>
                 <p>Торренты, мессенджеры, архиваторы и всё для старта.</p>
             </a>
             <a class="tile" href="soft/diagnostics.html">
                 <div class="tile-tag"><span class="tile-dots">···</span><span>6 программ</span></div>
-                <div class="tile-art"><img src="assets/images/tiles/diag.png" alt="" width="360" height="480" loading="lazy"></div>
+                <div class="tile-art"><canvas data-tile="pulse" aria-hidden="true"></canvas></div>
                 <h3>Диагностика</h3>
                 <p>Мониторинг, стресс-тесты и проверка дисков.</p>
             </a>
             <a class="tile" href="soft/code.html">
                 <div class="tile-tag"><span class="tile-dots">···</span><span>6 программ</span></div>
-                <div class="tile-art"><img src="assets/images/tiles/code.png" alt="" width="360" height="480" loading="lazy"></div>
+                <div class="tile-art"><canvas data-tile="code" aria-hidden="true"></canvas></div>
                 <h3>ПО для кода</h3>
                 <p>Редакторы, языки и инструменты разработчика.</p>
             </a>
             <a class="tile" href="soft/games.html">
                 <div class="tile-tag"><span class="tile-dots">···</span><span>3 программы</span></div>
-                <div class="tile-art"><img src="assets/images/tiles/games.png" alt="" width="360" height="480" loading="lazy"></div>
+                <div class="tile-art"><canvas data-tile="pad" aria-hidden="true"></canvas></div>
                 <h3>Утилиты для игр</h3>
                 <p>Геймпады, DLSS и тонкая настройка.</p>
             </a>
@@ -267,19 +278,19 @@ if ($src) {
                 </div>
                 <p class="story-text">Набор нативных, легких приложений для работы с изображениями, графикой, видео, звуком, документами и таблицами на Rust. Бесплатные, с открытым кодом и без встроенного браузера внутри. Многие пока в разработке или ранней альфе.</p>
                 <div class="icon-stack" aria-hidden="true">
-                    <img src="assets/logos/artcraft/PhotoCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/LightCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/DesignCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/EffectCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/VectorCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/FigCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/FilmCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/SoundCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/PdfCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/WordCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/DeckCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/CADCraft.png" alt="" loading="lazy">
-                    <img src="assets/logos/artcraft/GridCraft.png" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/PhotoCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/LightCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/DesignCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/EffectCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/VectorCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/FigCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/FilmCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/SoundCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/PdfCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/WordCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/DeckCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/CADCraft.webp" alt="" loading="lazy">
+                    <img src="assets/logos/artcraft/GridCraft.webp" alt="" loading="lazy">
                 </div>
             </article>
             <article class="story">
@@ -422,9 +433,10 @@ if ($src) {
     <script src="js/ascii.js?v=20261160"></script>
     <script src="js/usb.js?v=20261160"></script>
     <script src="js/globe.js?v=20261160"></script>
+    <script src="js/tiles.js?v=20261161"></script>
     <script src="js/steps.js?v=20261160"></script>
     <script src="js/copy.js?v=20261160"></script>
-    <script src="js/demo.js?v=20261160"></script>
+    <script src="js/demo.js?v=20261161"></script>
     <script src="js/cardlink.js?v=20261160"></script>
     <script src="js/focus.js?v=20261160"></script>
     <script src="js/fold.js?v=20261160"></script>

@@ -11,15 +11,7 @@ $log = Join-Path $env:TEMP 'apps-install.log'
 Set-Content -Path $log -Value ('untitled.links  ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))
 $Host.UI.RawUI.WindowTitle = 'untitled.links · установка программ'
 
-# ───────── данные: список можно править вручную ─────────
-# Категории показываются и выполняются в том порядке, в каком они записаны.
-# Пункты категории:
-#   'app|id в winget|название'                    установка через winget
-#   'app|id в winget|название|запасная ссылка'    если установщик не сработал, откроется эта страница
-#   'page|название|ссылка'                        открывается страница загрузки в браузере
-# Категория с Type = 'office' берёт состав из $office и $officeProduct.
-# Внутри строк одинарную кавычку нужно удваивать: ' -> ''
-$officeProduct = 'O365HomePremRetail'   # Microsoft 365 Family/Personal, нужна подписка
+$officeProduct = 'O365HomePremRetail'
 $office = @('Word', 'Excel', 'PowerPoint', 'Access')
 
 $groups = @(
@@ -51,7 +43,7 @@ $groups = @(
         'app|REALiX.HWiNFO|HWiNFO'
         'app|MSI.Kombustor.4|MSI Kombustor'
         'app|FinalWire.AIDA64.Extreme|AIDA64'
-        'app|JanosMathe.HardDiskSentinel.Standard|Hard Disk Sentinel|https://www.hdsentinel.com/hard_disk_sentinel_download.php'
+        'app|JanosMathe.HardDiskSentinel.Standard|Hard Disk Sentinel|https://www.hdsentinel.com/download.php'
         'app|CrystalDewWorld.CrystalDiskInfo|CrystalDiskInfo'
         'page|MSI Afterburner|https://www.msi.com/Landing/afterburner/graphics-cards'
     ) }
@@ -65,9 +57,7 @@ $groups = @(
         'page|Node.js|https://nodejs.org/en/download'
     ) }
 )
-# ───────────────────────────────────────────────────────────────
 
-# Office Deployment Tool ставится автоматически перед Office и в списке не показывается
 $odtId = 'Microsoft.OfficeDeploymentTool'
 
 $model = @()
@@ -95,7 +85,6 @@ foreach ($g in $groups) {
     $model += [pscustomobject]@{ Title = $g.Title; Type = $g.Type; Items = $its }
 }
 
-# ширина колонки с названиями считается по самому длинному названию
 $global:colW = 16
 foreach ($s in $model) {
     foreach ($it in $s.Items) {
@@ -105,7 +94,6 @@ foreach ($s in $model) {
     }
 }
 
-# левая колонка: названия категорий; пункты начинаются правее самого длинного названия
 $global:titleW = 0
 foreach ($s in $model) { if ($s.Title.Length -gt $global:titleW) { $global:titleW = $s.Title.Length } }
 $global:itemsCol = 4 + $global:titleW + 4
@@ -113,8 +101,7 @@ $global:itemsCol = 4 + $global:titleW + 4
 $global:stepNo = 0
 $frames = '|', '/', '-', '\'
 
-# ───────── печать «как на клавиатуре» ─────────
-$global:typeMs = 0          # средняя задержка на символ, 0 = выводить сразу
+$global:typeMs = 0
 $global:typeRnd = New-Object System.Random
 
 function Wait-Ms([double]$ms) {
@@ -122,7 +109,6 @@ function Wait-Ms([double]$ms) {
     while ($s.Elapsed.TotalMilliseconds -lt $ms) { }
 }
 
-# W работает как Write-Host, но набирает текст по символам; любая клавиша дописывает остальное сразу
 function W([string]$text, [string]$ForegroundColor = 'White', [switch]$NoNewline) {
     if ($global:typeMs -le 0) {
         Write-Host $text -NoNewline:$NoNewline -ForegroundColor $ForegroundColor
@@ -183,7 +169,6 @@ function Quit($code) {
     exit $code
 }
 
-# проверка сети по TCP 443, ICMP во многих сетях закрыт
 function Test-Online {
     foreach ($ip in '1.1.1.1', '8.8.8.8', '9.9.9.9') {
         $c = New-Object Net.Sockets.TcpClient
@@ -195,7 +180,6 @@ function Test-Online {
     return $false
 }
 
-# через explorer страница откроется в браузере с обычными правами, а не с правами администратора
 function Open-Url($url) {
     try { Start-Process -FilePath 'explorer.exe' -ArgumentList $url -ErrorAction Stop }
     catch { Start-Process $url }
@@ -226,7 +210,6 @@ function Get-Reason($res) {
     return ('ошибка, код 0x{0:X8}' -f $res.Code)
 }
 
-# ───────── анимация «матрица» ─────────
 function Start-Rain([double]$seconds = 2.0) {
     if ([Environment]::OSVersion.Platform -eq 'Win32NT' -and [Environment]::OSVersion.Version.Build -lt 17763) { return }
     try { $w = [Console]::WindowWidth - 1; $h = [Console]::WindowHeight - 1 } catch { return }
@@ -300,7 +283,7 @@ function Start-Rain([double]$seconds = 2.0) {
             if ($sw.Elapsed.TotalSeconds -gt ($seconds + 3.5)) { break }
             $hasKey = $false
             try { $hasKey = [Console]::KeyAvailable } catch { }
-            if ($hasKey) { break }     # любая клавиша пропускает анимацию
+            if ($hasKey) { break }
             $d = 50 - ($sw.ElapsedMilliseconds - $t0)
             if ($d -gt 0) { Start-Sleep -Milliseconds $d }
         }
@@ -311,12 +294,10 @@ function Start-Rain([double]$seconds = 2.0) {
     }
 }
 
-# ───────── экран выбора ─────────
 function Read-Key { return [Console]::ReadKey($true) }
 function Set-Pos($x, $y) { [Console]::SetCursorPosition($x, $y) }
 function Get-Top { return [Console]::CursorTop }
 
-# пустые строки: над логотипом, под логотипом, между категориями (Wait-Fit выбирает самый просторный вариант по высоте окна)
 $global:topPad = 2
 $global:bannerGap = 1
 $global:secGap = 1
@@ -334,7 +315,6 @@ function Get-PlanHeight {
     foreach ($s in $model) {
         $rows += [int][Math]::Ceiling($s.Items.Count / $perRow)
     }
-    # логотип 4 строки, внизу пустая строка, две строки подсказок и счётчик
     return $global:topPad + 4 + $global:bannerGap + $rows + $global:secGap * ($model.Count - 1) + 3 + $global:footGap
 }
 
@@ -386,14 +366,12 @@ function Update-Counter($items, $row) {
     }
 }
 
-# рисует экран выбора; выбранное остаётся в $model (поле On). Возвращает $false, если нажали Esc
 function Select-Items {
     $perRow = Get-PerRow
     $cellW = $global:colW + 6
     $items = New-Object System.Collections.ArrayList
     foreach ($s in $model) { foreach ($it in $s.Items) { $it.On = $false; [void]$items.Add($it) } }
 
-    # первый показ: набор текста
     Clear-Host
     for ($i = 0; $i -lt $global:topPad; $i++) { Write-Host '' }
     $global:typeMs = 1.5
@@ -438,7 +416,6 @@ function Select-Items {
     $counterRow = Get-Top
     $global:typeMs = 0
 
-    # выбор
     try { [Console]::CursorVisible = $false } catch { }
     try { while ([Console]::KeyAvailable) { [void][Console]::ReadKey($true) } } catch { }
     $cur = 0
@@ -494,7 +471,6 @@ function Select-Items {
     return (-not $cancel)
 }
 
-# ───────── установка ─────────
 function Test-Installed([string]$id) {
     $o = & $global:winget list -e --id $id --accept-source-agreements 2>&1 | Out-String
     $code = $LASTEXITCODE
@@ -584,7 +560,6 @@ function Install-Office($items) {
     }
 }
 
-# ───────── запуск ─────────
 if ($model.Count -eq 0) {
     Write-Host '  в списке ничего нет'
     Quit 0
@@ -594,7 +569,6 @@ Start-Rain 2.0
 Wait-Fit
 if (-not (Select-Items)) { exit 0 }
 
-# что осталось отмеченным, в порядке категорий
 $selected = @()
 foreach ($s in $model) {
     $its = @($s.Items | Where-Object { $_.On })
